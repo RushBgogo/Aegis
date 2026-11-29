@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: artex
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: artex
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artex -d artex"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: .
+    environment:
+      ARTEX_DATABASE_URL: postgresql+psycopg://artex:${POSTGRES_PASSWORD}@postgres:5432/artex
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      ARTEX_DATABASE_URL: postgresql+psycopg://artex:${POSTGRES_PASSWORD}@postgres:5432/artex
+      ARTEX_API_TOKEN: ${ARTEX_API_TOKEN:?set ARTEX_API_TOKEN}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:

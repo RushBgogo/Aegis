@@ -1,0 +1,10 @@
+.git
+.venv
+__pycache__
+*.pyc
+config.local.json
+.env
+.env.*
+!.env.example
+data
+.work
