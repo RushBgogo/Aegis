@@ -29,4 +29,5 @@ jobs:
         run: |
           python -m alembic upgrade head
           python -m artex.postgres_check
+          python -m artex.postgres_lease_check
           python -m alembic upgrade head
