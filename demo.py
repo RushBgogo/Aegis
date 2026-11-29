@@ -1,7 +1,7 @@
-"""兼容入口：运行 Day16 Skill/脚本工具演示。"""
+"""兼容入口：运行 Day17 编排与通知演示。"""
 import asyncio
 
-from artex.day16 import main
+from artex.day17 import main
 
 
 if __name__ == "__main__":
